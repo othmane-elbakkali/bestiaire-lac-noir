@@ -1,4 +1,5 @@
 <script setup>
+// Carte d'une créature : la seule donnée reçue est la créature elle-même
 defineProps({
   creature: {
     type: Object,
@@ -8,9 +9,10 @@ defineProps({
 </script>
 
 <template>
+  <!-- Comme dans le template : id impair penche à gauche, id pair penche à droite -->
   <article
     class="paper border-[6px] border-double border-encre p-4 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)] transition hover:-translate-y-1 hover:rotate-0"
-    :class="creature.rotation"
+    :class="creature.id % 2 === 0 ? 'rotate-1' : '-rotate-1'"
   >
     <header class="flex items-start justify-between gap-2">
       <div>
@@ -59,10 +61,10 @@ defineProps({
         type="button"
         class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest"
         :class="
-          creature.favori ? 'bg-sang text-papier' : 'text-sang hover:bg-sang hover:text-papier'
+          creature.isFavorite ? 'bg-sang text-papier' : 'text-sang hover:bg-sang hover:text-papier'
         "
       >
-        {{ creature.favori ? '♥ En favori' : '♡ Ajouter aux favoris' }}
+        {{ creature.isFavorite ? '♥ En favori' : '♡ Ajouter aux favoris' }}
       </button>
 
       <button
