@@ -37,3 +37,6 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Copie du code en un seul fichier (repomix), envoyée à part au prof
+repomix-output.xml
