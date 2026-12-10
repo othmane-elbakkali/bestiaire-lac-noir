@@ -6,6 +6,9 @@ import { useBestiaryStore } from '@/stores/bestiary'
 const store = useBestiaryStore()
 // storeToRefs : lien vivant, les chiffres suivent chaque changement de favori
 const { favorites, favoritesCount, totalHp, totalAttack, averageAttack } = storeToRefs(store)
+
+// Retirer depuis le résumé = le même geste que sur la carte
+const { toggleFavorite } = store
 </script>
 
 <template>
@@ -30,6 +33,7 @@ const { favorites, favoritesCount, totalHp, totalAttack, averageAttack } = store
         </div>
         <button
           type="button"
+          @click="toggleFavorite(creature.id)"
           :aria-label="`Retirer ${creature.nom} des favoris`"
           class="border border-papier/40 px-2 text-papier/70 hover:border-sang hover:text-sang"
         >
