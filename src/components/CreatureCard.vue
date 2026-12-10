@@ -1,4 +1,6 @@
 <script setup>
+import { useBestiaryStore } from '@/stores/bestiary'
+
 // Carte d'une créature : la seule donnée reçue est la créature elle-même
 defineProps({
   creature: {
@@ -6,6 +8,10 @@ defineProps({
     required: true,
   },
 })
+
+// Les gestes passent directement par le store : aucun événement ne remonte vers la liste.
+// Les actions peuvent être déstructurées sans storeToRefs : ce sont des fonctions, pas des données.
+const { toggleFavorite } = useBestiaryStore()
 </script>
 
 <template>
@@ -59,6 +65,7 @@ defineProps({
     <div class="mt-4 flex gap-2">
       <button
         type="button"
+        @click="toggleFavorite(creature.id)"
         class="flex-1 border-2 border-sang px-2 py-2 font-display text-lg tracking-widest"
         :class="
           creature.isFavorite ? 'bg-sang text-papier' : 'text-sang hover:bg-sang hover:text-papier'
