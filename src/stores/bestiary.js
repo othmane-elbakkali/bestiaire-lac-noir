@@ -1,9 +1,9 @@
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
 // Mémoire commune du bestiaire, partagée par toutes les vues.
-// Commit 7 : seulement les données (state). Les gestes arrivent au commit 9,
-// les valeurs déduites au commit 10 et la sauvegarde au commit 13.
+// state = données, getters = valeurs déduites, actions = gestes.
+// La sauvegarde arrive au commit 13.
 export const useBestiaryStore = defineStore('bestiary', () => {
   // Les six monstres de départ du README. Au premier lancement, aucun n'est en favori.
   // isFavorite vit dans chaque créature : bannir une créature retire aussi son favori.
@@ -70,6 +70,21 @@ export const useBestiaryStore = defineStore('bestiary', () => {
     },
   ])
 
+  // ---- Valeurs déduites (getters) : jamais stockées, recalculées à chaque changement ----
+
+  // Les créatures mises en favori
+  const favorites = computed(() => creatures.value.filter((c) => c.isFavorite))
+  const favoritesCount = computed(() => favorites.value.length)
+
+  // reduce additionne en partant de 0 : sans favori, le total vaut 0
+  const totalHp = computed(() => favorites.value.reduce((sum, c) => sum + c.pv, 0))
+  const totalAttack = computed(() => favorites.value.reduce((sum, c) => sum + c.atk, 0))
+
+  // README : la moyenne vaut 0 s'il n'y a aucun favori (sinon 0 / 0 donnerait NaN)
+  const averageAttack = computed(() =>
+    favoritesCount.value === 0 ? 0 : totalAttack.value / favoritesCount.value,
+  )
+
   // ---- Gestes (actions) : chaque geste désigne la créature par son id ----
 
   // Ajoute ou retire des favoris (! inverse true et false)
@@ -83,5 +98,14 @@ export const useBestiaryStore = defineStore('bestiary', () => {
     creatures.value = creatures.value.filter((c) => c.id !== id)
   }
 
-  return { creatures, toggleFavorite, remove }
+  return {
+    creatures,
+    favorites,
+    favoritesCount,
+    totalHp,
+    totalAttack,
+    averageAttack,
+    toggleFavorite,
+    remove,
+  }
 })
