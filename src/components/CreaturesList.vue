@@ -1,5 +1,10 @@
 <script setup>
 import CreatureCard from './CreatureCard.vue'
+import { useBestiaryStore } from '@/stores/bestiary'
+
+// Première utilisation du store : Pinia le crée à ce moment-là.
+// Au commit 8, la liste lira ses créatures dans le store au lieu du tableau ci-dessous.
+useBestiaryStore()
 
 const creatures = [
   {
