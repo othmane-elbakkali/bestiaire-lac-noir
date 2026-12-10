@@ -7,10 +7,6 @@ import { useBestiaryStore } from '@/stores/bestiary'
 const { add } = useBestiaryStore()
 const router = useRouter()
 
-// Formulaire d'invocation : la saisie reste locale au formulaire (pas dans le store)
-// tant qu'elle n'a pas été vérifiée.
-// v-model relie chaque champ à sa valeur ; sur un champ type="number",
-// Vue convertit automatiquement la saisie en nombre.
 const nom = ref('')
 const type = ref('Lac')
 const pv = ref('')
@@ -21,13 +17,10 @@ const legende = ref('')
 // Un message d'erreur par champ invalide (pas de message = pas d'erreur)
 const errors = ref({})
 
-// Vrai si la valeur est un nombre compris entre min et max.
-// Un champ nombre laissé vide vaut '' : ce n'est pas un nombre, donc il est refusé.
 function isBetween(value, min, max) {
   return typeof value === 'number' && value >= min && value <= max
 }
 
-// Applique les règles du README. Renvoie true si tout est valide.
 function validate() {
   const newErrors = {}
   const cleanNom = nom.value.trim() // un nom fait uniquement d'espaces est refusé
