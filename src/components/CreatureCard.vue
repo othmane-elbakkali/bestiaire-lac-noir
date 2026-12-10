@@ -11,7 +11,7 @@ defineProps({
 
 // Les gestes passent directement par le store : aucun événement ne remonte vers la liste.
 // Les actions peuvent être déstructurées sans storeToRefs : ce sont des fonctions, pas des données.
-const { toggleFavorite } = useBestiaryStore()
+const { toggleFavorite, remove } = useBestiaryStore()
 </script>
 
 <template>
@@ -76,6 +76,7 @@ const { toggleFavorite } = useBestiaryStore()
 
       <button
         type="button"
+        @click="remove(creature.id)"
         :aria-label="`Bannir ${creature.nom}`"
         class="border-2 border-encre/50 px-2 py-2 font-display text-lg tracking-widest text-encre/60 hover:border-sang hover:text-sang"
       >

@@ -1,7 +1,12 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
+// Mémoire commune du bestiaire, partagée par toutes les vues.
+// Commit 7 : seulement les données (state). Les gestes arrivent au commit 9,
+// les valeurs déduites au commit 10 et la sauvegarde au commit 13.
 export const useBestiaryStore = defineStore('bestiary', () => {
+  // Les six monstres de départ du README. Au premier lancement, aucun n'est en favori.
+  // isFavorite vit dans chaque créature : bannir une créature retire aussi son favori.
   const creatures = ref([
     {
       id: 1,
@@ -65,11 +70,18 @@ export const useBestiaryStore = defineStore('bestiary', () => {
     },
   ])
 
+  // ---- Gestes (actions) : chaque geste désigne la créature par son id ----
+
   // Ajoute ou retire des favoris (! inverse true et false)
   function toggleFavorite(id) {
     const creature = creatures.value.find((c) => c.id === id)
     if (creature) creature.isFavorite = !creature.isFavorite
   }
 
-  return { creatures, toggleFavorite }
+  // Bannit : fabrique une nouvelle liste sans cette créature et remplace l'ancienne
+  function remove(id) {
+    creatures.value = creatures.value.filter((c) => c.id !== id)
+  }
+
+  return { creatures, toggleFavorite, remove }
 })
