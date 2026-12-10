@@ -1,5 +1,11 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useBestiaryStore } from '@/stores/bestiary'
+
+// Le geste « invoquer » du store, et le routeur pour changer d'écran depuis le code
+const { add } = useBestiaryStore()
+const router = useRouter()
 
 // Formulaire d'invocation : la saisie reste locale au formulaire (pas dans le store)
 // tant qu'elle n'a pas été vérifiée.
@@ -51,7 +57,19 @@ function validate() {
 // Envoi du formulaire
 function invoke() {
   if (!validate()) return // formulaire invalide : rien n'entre dans le store
-  // Formulaire valide : l'ajout au store et le retour à l'écran 1 arrivent au commit suivant
+
+  // Le formulaire n'envoie que la saisie : le store donne l'identifiant et isFavorite
+  add({
+    nom: nom.value.trim(),
+    type: type.value,
+    pv: pv.value,
+    atk: atk.value,
+    def: def.value,
+    legende: legende.value.trim(),
+  })
+
+  // README : une fois le monstre créé, on revient automatiquement à l'écran 1
+  router.push({ name: 'bestiaire' })
 }
 </script>
 

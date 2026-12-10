@@ -37,7 +37,10 @@ const { toggleFavorite, remove } = useBestiaryStore()
       </span>
     </header>
 
-    <p class="my-3 border-y border-encre/30 py-2 text-base italic">« {{ creature.legende }} »</p>
+    <!-- La légende est facultative (README) : pas de « » vides si elle manque -->
+    <p v-if="creature.legende" class="my-3 border-y border-encre/30 py-2 text-base italic">
+      « {{ creature.legende }} »
+    </p>
 
     <dl class="grid grid-cols-3 gap-2 text-center">
       <div class="border-2 border-encre p-1">
