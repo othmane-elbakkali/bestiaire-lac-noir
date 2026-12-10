@@ -1,5 +1,18 @@
-<!-- Formulaire d'invocation, repris du template.
-     Commit 11 : sans fonctionnement (les champs, les règles et l'ajout arrivent au commit 12). -->
+<script setup>
+import { ref } from 'vue'
+
+// Formulaire d'invocation : la saisie reste locale au formulaire (pas dans le store)
+// tant qu'elle n'a pas été vérifiée.
+// v-model relie chaque champ à sa valeur ; sur un champ type="number",
+// Vue convertit automatiquement la saisie en nombre.
+const nom = ref('')
+const type = ref('Lac')
+const pv = ref('')
+const atk = ref('')
+const def = ref('')
+const legende = ref('')
+</script>
+
 <template>
   <form
     class="paper relative space-y-6 border-[6px] border-double border-encre p-7 text-encre shadow-[8px_8px_0_0_rgba(0,0,0,0.6)]"
@@ -13,6 +26,7 @@
       <label for="nom" class="block font-display text-xl tracking-widest">Nom</label>
       <input
         id="nom"
+        v-model="nom"
         type="text"
         placeholder="Ex. : L'Ombre du ponton"
         class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
@@ -24,6 +38,7 @@
       <label for="type" class="block font-display text-xl tracking-widest">Type</label>
       <select
         id="type"
+        v-model="type"
         class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
       >
         <option>Lac</option>
@@ -39,6 +54,7 @@
         <label for="pv" class="block font-display text-xl tracking-widest">♥ PV</label>
         <input
           id="pv"
+          v-model="pv"
           type="number"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
@@ -47,6 +63,7 @@
         <label for="atk" class="block font-display text-xl tracking-widest">♠ Attaque</label>
         <input
           id="atk"
+          v-model="atk"
           type="number"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
@@ -55,6 +72,7 @@
         <label for="def" class="block font-display text-xl tracking-widest">♦ Défense</label>
         <input
           id="def"
+          v-model="def"
           type="number"
           class="w-full border-0 border-b-2 border-encre bg-transparent px-1 py-2 focus:border-sang focus:outline-none"
         />
@@ -67,6 +85,7 @@
       >
       <textarea
         id="legende"
+        v-model="legende"
         rows="3"
         placeholder="Une phrase qui fait frissonner…"
         class="w-full border-2 border-encre/40 bg-transparent px-2 py-2 placeholder:text-encre/40 focus:border-sang focus:outline-none"
